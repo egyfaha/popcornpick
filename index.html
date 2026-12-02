@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Popcorn Pick · find your perfect movie night</title>
+  <meta name="description" content="Answer 5 tiny questions and get 3 movies picked just for you, from the streaming apps you already have.">
+  <!-- Cute fonts from Google Fonts:
+       Sniglet = bubbly headings, Baloo 2 = body text, Gaegu = handwritten notes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Gaegu:wght@400;700&family=Sniglet:wght@400;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- =====================================================
+       DOODLE LIBRARY
+       Each <symbol> is one doodle drawing. They're invisible here;
+       script.js scatters copies of them all over the background.
+       ===================================================== -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="d-star" viewBox="0 0 100 100">
+        <path d="M50 8 L61 36 L91 38 L68 57 L76 87 L50 70 L24 87 L32 57 L9 38 L39 36 Z" fill="#ffe08a" stroke="#3b2a3a" stroke-width="5" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="d-sparkle" viewBox="0 0 100 100">
+        <path d="M50 6 Q56 44 94 50 Q56 56 50 94 Q44 56 6 50 Q44 44 50 6Z" fill="#ffb5c8" stroke="#3b2a3a" stroke-width="5" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="d-heart" viewBox="0 0 100 100">
+        <path d="M50 86 C20 66 8 46 21 30 C33 16 47 23 50 36 C53 23 67 16 79 30 C92 46 80 66 50 86Z" fill="#ff8fb1" stroke="#3b2a3a" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M30 38 Q32 30 40 30" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="d-kernel" viewBox="0 0 100 100">
+        <g fill="#fff6d8" stroke="#3b2a3a" stroke-width="5">
+          <circle cx="38" cy="56" r="22"/><circle cx="62" cy="42" r="22"/><circle cx="58" cy="68" r="19"/>
+        </g>
+        <circle cx="50" cy="56" r="7" fill="#ffd36b"/>
+      </symbol>
+      <symbol id="d-ticket" viewBox="0 0 120 70">
+        <path d="M10 6 H110 a4 4 0 0 1 4 4 V26 a9 9 0 0 0 0 18 V60 a4 4 0 0 1 -4 4 H10 a4 4 0 0 1 -4 -4 V44 a9 9 0 0 0 0 -18 V10 a4 4 0 0 1 4 -4 Z" fill="#b8ead1" stroke="#3b2a3a" stroke-width="4"/>
+        <line x1="86" y1="12" x2="86" y2="58" stroke="#3b2a3a" stroke-width="3" stroke-dasharray="5 5"/>
+        <path d="M100 28 l3 6 6 1 -4.5 4 1 6 -5.5 -3 -5.5 3 1 -6 -4.5 -4 6 -1 Z" fill="#3b2a3a"/>
+        <path d="M22 30 H70 M22 42 H58" stroke="#3b2a3a" stroke-width="4" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="d-reel" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="42" fill="#d8c7ff" stroke="#3b2a3a" stroke-width="5"/>
+        <g fill="#fff8ef" stroke="#3b2a3a" stroke-width="4">
+          <circle cx="50" cy="26" r="10"/><circle cx="73" cy="43" r="10"/><circle cx="64" cy="70" r="10"/><circle cx="36" cy="70" r="10"/><circle cx="27" cy="43" r="10"/>
+        </g>
+        <circle cx="50" cy="50" r="5" fill="#3b2a3a"/>
+      </symbol>
+      <symbol id="d-glasses" viewBox="0 0 120 60">
+        <path d="M6 16 H114 V38 Q114 52 100 52 H78 Q68 52 64 42 Q60 35 56 42 Q52 52 42 52 H20 Q6 52 6 38 Z" fill="#fff" stroke="#3b2a3a" stroke-width="4" stroke-linejoin="round"/>
+        <rect x="15" y="23" width="34" height="21" rx="9" fill="#ff8a8a" stroke="#3b2a3a" stroke-width="3"/>
+        <rect x="71" y="23" width="34" height="21" rx="9" fill="#9fd6ff" stroke="#3b2a3a" stroke-width="3"/>
+      </symbol>
+      <symbol id="d-soda" viewBox="0 0 80 120">
+        <path d="M44 34 L56 4" stroke="#3b2a3a" stroke-width="8" stroke-linecap="round"/>
+        <path d="M44 34 L56 4" stroke="#ff7aa2" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M15 42 H65 L57 112 Q56 116 52 116 H28 Q24 116 23 112 Z" fill="#ffb5c8" stroke="#3b2a3a" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M19 64 H61 L59 82 H21 Z" fill="#fff"/>
+        <rect x="9" y="30" width="62" height="13" rx="6" fill="#fff" stroke="#3b2a3a" stroke-width="4"/>
+        <circle cx="35" cy="73" r="2.5" fill="#3b2a3a"/><circle cx="46" cy="73" r="2.5" fill="#3b2a3a"/>
+      </symbol>
+      <symbol id="d-clapper" viewBox="0 0 100 90">
+        <rect x="10" y="36" width="80" height="48" rx="5" fill="#3b2a3a" stroke="#3b2a3a" stroke-width="4"/>
+        <g transform="rotate(-14 10 34)">
+          <rect x="10" y="18" width="80" height="16" rx="3" fill="#fff" stroke="#3b2a3a" stroke-width="4"/>
+          <path d="M22 18 L32 34 H42 L32 18 Z M48 18 L58 34 H68 L58 18 Z M74 18 L84 34 H90 V30 L82 18 Z" fill="#3b2a3a"/>
+        </g>
+        <path d="M22 52 H60 M22 66 H48" stroke="#ffe08a" stroke-width="4" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="d-cloud" viewBox="0 0 120 70">
+        <path d="M30 62 Q8 62 10 44 Q12 28 30 30 Q36 8 58 12 Q76 4 86 22 Q108 20 110 42 Q112 62 92 62 Z" fill="#b9e3ff" stroke="#3b2a3a" stroke-width="4" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="d-squiggle" viewBox="0 0 120 40">
+        <path d="M6 20 Q18 4 30 20 T54 20 T78 20 T102 20 T126 20" fill="none" stroke="#ff8fb1" stroke-width="6" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="d-swirl" viewBox="0 0 100 100">
+        <path d="M52 50 C52 44 60 44 60 51 C60 60 46 62 43 52 C39 39 58 32 67 42 C78 54 68 74 50 74 C30 74 22 54 30 38" fill="none" stroke="#a98bff" stroke-width="6" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="d-dots" viewBox="0 0 100 40">
+        <circle cx="15" cy="20" r="7" fill="#ffe08a" stroke="#3b2a3a" stroke-width="3"/>
+        <circle cx="50" cy="20" r="7" fill="#b8ead1" stroke="#3b2a3a" stroke-width="3"/>
+        <circle cx="85" cy="20" r="7" fill="#ffb5c8" stroke="#3b2a3a" stroke-width="3"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- The doodles get scattered in here by script.js -->
+  <div id="doodles" class="doodles" aria-hidden="true"></div>
+
+  <!-- ===================== HEADER ===================== -->
+  <nav class="topbar">
+    <a href="#" class="logo" id="logo-link">
+      <svg viewBox="0 0 40 44" class="logo-icon" aria-hidden="true">
+        <g fill="#fff6d8" stroke="#3b2a3a" stroke-width="2.5"><circle cx="12" cy="14" r="7"/><circle cx="21" cy="9" r="8"/><circle cx="29" cy="14" r="7"/></g>
+        <path d="M5 17 H35 L31 41 H9 Z" fill="#ff9fbd" stroke="#3b2a3a" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M15 17 L16 41 M25 17 L24 41" stroke="#fff" stroke-width="3.5"/>
+        <circle cx="16" cy="27" r="1.6" fill="#3b2a3a"/><circle cx="24" cy="27" r="1.6" fill="#3b2a3a"/>
+      </svg>
+      <span>popcorn pick</span>
+    </a>
+    <div class="nav-links">
+      <a href="#how" class="nav-link hide-small" id="how-link">how it works</a>
+      <button class="nav-link" id="open-diary">my movies <span id="diary-count" class="count">0</span></button>
+      <button class="btn pink start-quiz">start quiz ✨</button>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- ===================== INTRO / LANDING PAGE ===================== -->
+    <div id="intro">
+      <section class="hero">
+        <div class="hero-text">
+          <p class="handnote">psst... can't decide what to watch?</p>
+          <h1>find your <span class="highlight">perfect</span> movie night</h1>
+          <p class="lead">Answer 5 tiny questions and get <b>3 movies picked just for you</b>, from the streaming apps you already have.</p>
+          <div class="hero-buttons">
+            <button class="btn pink big start-quiz">start the quiz →</button>
+            <a class="btn white big" href="#how">how it works</a>
+          </div>
+          <p class="tiny">🍿 free &nbsp;·&nbsp; no sign-up &nbsp;·&nbsp; gets smarter every time you rate</p>
+        </div>
+
+        <!-- Popcorn mascot -->
+        <div class="hero-art">
+          <div class="bubble">pick me!! 💕</div>
+          <svg class="mascot" viewBox="0 0 260 300" aria-label="A smiling popcorn bucket waving">
+            <defs>
+              <clipPath id="bucket-shape"><path d="M40 120 H220 L198 284 Q196 292 188 292 H72 Q64 292 62 284 Z"/></clipPath>
+            </defs>
+            <g fill="#fff6d8" stroke="#3b2a3a" stroke-width="5">
+              <circle cx="66" cy="100" r="32"/><circle cx="194" cy="100" r="32"/>
+              <circle cx="104" cy="72" r="36" fill="#ffe9a8"/><circle cx="156" cy="72" r="36"/>
+              <circle cx="130" cy="48" r="30" fill="#ffe9a8"/>
+              <circle cx="92" cy="112" r="26"/><circle cx="168" cy="112" r="26" fill="#ffe9a8"/><circle cx="130" cy="104" r="28"/>
+            </g>
+            <path d="M28 182 Q10 170 12 146" fill="none" stroke="#3b2a3a" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="12" cy="140" r="9" fill="#fff6d8" stroke="#3b2a3a" stroke-width="5"/>
+            <path d="M232 182 Q252 168 248 144" fill="none" stroke="#3b2a3a" stroke-width="6" stroke-linecap="round" class="wave-arm"/>
+            <circle cx="248" cy="138" r="9" fill="#fff6d8" stroke="#3b2a3a" stroke-width="5" class="wave-arm"/>
+            <g clip-path="url(#bucket-shape)">
+              <rect x="30" y="110" width="200" height="190" fill="#fff"/>
+              <rect x="40" y="110" width="30" height="190" fill="#ff9fbd"/>
+              <rect x="100" y="110" width="30" height="190" fill="#ff9fbd"/>
+              <rect x="160" y="110" width="30" height="190" fill="#ff9fbd"/>
+              <rect x="30" y="110" width="200" height="22" fill="#ffe08a"/>
+            </g>
+            <path d="M40 120 H220 L198 284 Q196 292 188 292 H72 Q64 292 62 284 Z" fill="none" stroke="#3b2a3a" stroke-width="6" stroke-linejoin="round"/>
+            <line x1="40" y1="132" x2="220" y2="132" stroke="#3b2a3a" stroke-width="5"/>
+            <!-- face -->
+            <rect x="82" y="168" width="96" height="66" rx="30" fill="#fff" opacity="0.9"/>
+            <ellipse cx="108" cy="192" rx="8" ry="10" fill="#3b2a3a"/>
+            <ellipse cx="152" cy="192" rx="8" ry="10" fill="#3b2a3a"/>
+            <circle cx="111" cy="188" r="3" fill="#fff"/><circle cx="155" cy="188" r="3" fill="#fff"/>
+            <ellipse cx="94" cy="212" rx="11" ry="6" fill="#ff8fb1" opacity="0.8"/>
+            <ellipse cx="166" cy="212" rx="11" ry="6" fill="#ff8fb1" opacity="0.8"/>
+            <path d="M118 210 Q130 224 142 210" fill="none" stroke="#3b2a3a" stroke-width="5" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </section>
+
+      <!-- Feature sticky notes -->
+      <section class="features">
+        <div class="sticky yellow">
+          <span class="sticky-emoji">💬</span>
+          <h3>typo-proof</h3>
+          <p>Typed "netflx"? We'll still know what you meant, and ask to make sure.</p>
+        </div>
+        <div class="sticky pink">
+          <span class="sticky-emoji">🎟️</span>
+          <h3>just 3 picks</h3>
+          <p>No endless scrolling. Three great options, then go make popcorn.</p>
+        </div>
+        <div class="sticky mint">
+          <span class="sticky-emoji">⭐</span>
+          <h3>learns your taste</h3>
+          <p>Rate what you've watched and your picks get more and more <i>you</i>.</p>
+        </div>
+      </section>
+
+      <!-- How it works -->
+      <section class="how" id="how">
+        <p class="handnote center">it's so easy ↓</p>
+        <h2 class="section-title">how it works</h2>
+        <ol class="steps">
+          <li>
+            <span class="step-num">1</span>
+            <h3>tell us your apps</h3>
+            <p>Netflix, Hulu, Disney+... whatever you've got.</p>
+          </li>
+          <li>
+            <span class="step-num">2</span>
+            <h3>pick your vibe</h3>
+            <p>Genres, a favorite actor, series or standalone, and any keywords.</p>
+          </li>
+          <li>
+            <span class="step-num">3</span>
+            <h3>press play</h3>
+            <p>Get your top 3, with why each one was picked and where to watch.</p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- Last call to action -->
+      <section class="cta-band">
+        <h2>ready? grab a blanket 🧸</h2>
+        <p>your next favorite movie is like 30 seconds away.</p>
+        <button class="btn pink big start-quiz">let's go! 🍿</button>
+      </section>
+    </div>
+
+    <!-- ===================== THE QUIZ ===================== -->
+    <div id="quiz" class="quiz-area hidden">
+
+      <!-- Progress: one bubble per question -->
+      <div id="progress" class="progress" aria-label="Progress"></div>
+
+      <!-- Q1: SERVICES -->
+      <section id="screen-services" class="screen">
+        <span class="tape" aria-hidden="true"></span>
+        <p class="scene">question 1 of 5</p>
+        <h2>what streaming apps do you have? 📺</h2>
+        <p class="hint">Type one at a time and press add. Small typos are totally okay!</p>
+        <form id="service-form" class="type-row" autocomplete="off">
+          <input id="service-input" type="text" placeholder="e.g. Netflix" aria-label="Streaming service">
+          <button type="submit" class="btn pink">add</button>
+        </form>
+        <div id="service-feedback" class="feedback" aria-live="polite"></div>
+        <div id="service-list" class="added-list"></div>
+        <div class="nav">
+          <span></span>
+          <button id="services-next" class="btn pink" disabled>next →</button>
+        </div>
+      </section>
+
+      <!-- Q2: GENRES -->
+      <section id="screen-genres" class="screen">
+        <span class="tape" aria-hidden="true"></span>
+        <p class="scene">question 2 of 5</p>
+        <h2>what are you in the mood for? 🎭</h2>
+        <p class="hint">Pick up to 3. <span id="genre-count" class="pill">0 / 3</span></p>
+        <div id="genre-options" class="genre-grid"></div>
+        <div id="genre-feedback" class="feedback" aria-live="polite"></div>
+        <div class="nav">
+          <button class="btn white back">← back</button>
+          <button id="genres-next" class="btn pink" disabled>next →</button>
+        </div>
+      </section>
+
+      <!-- Q3: ACTOR -->
+      <section id="screen-actor" class="screen">
+        <span class="tape" aria-hidden="true"></span>
+        <p class="scene">question 3 of 5</p>
+        <h2>want to see a specific actor? 🌟</h2>
+        <p class="hint">Type their name. (If you don't care, type <b>none</b>.)</p>
+        <form id="actor-form" class="type-row" autocomplete="off">
+          <input id="actor-input" type="text" placeholder="e.g. Zendaya  (or none)" aria-label="Actor name">
+          <button type="submit" class="btn pink">check</button>
+        </form>
+        <div id="actor-feedback" class="feedback" aria-live="polite"></div>
+        <div class="nav">
+          <button class="btn white back">← back</button>
+          <button id="actor-next" class="btn pink" disabled>next →</button>
+        </div>
+      </section>
+
+      <!-- Q4: SERIES OR STANDALONE -->
+      <section id="screen-series" class="screen">
+        <span class="tape" aria-hidden="true"></span>
+        <p class="scene">question 4 of 5</p>
+        <h2>a movie in a series, or a standalone? 🎞️</h2>
+        <div class="choice-list">
+          <button class="choice lilac" data-value="series"><span>📚</span> part of a series</button>
+          <button class="choice peach" data-value="standalone"><span>🎬</span> a standalone movie</button>
+          <button class="choice sky" data-value="any"><span>🤷‍♀️</span> either is fine</button>
+        </div>
+        <div class="nav">
+          <button class="btn white back">← back</button>
+          <span></span>
+        </div>
+      </section>
+
+      <!-- Q5: KEYWORDS -->
+      <section id="screen-keywords" class="screen">
+        <span class="tape" aria-hidden="true"></span>
+        <p class="scene">question 5 of 5</p>
+        <h2>any keywords you'd like in the story? 🔎</h2>
+        <p class="hint">Like <i>time travel, christmas, pirates, high school</i>. Separate with commas, or type <b>none</b>.</p>
+        <textarea id="keyword-input" rows="2" placeholder="e.g. space, aliens" aria-label="Keywords"></textarea>
+        <div class="nav">
+          <button class="btn white back">← back</button>
+          <button id="find-movies" class="btn pink big">find my movies 🍿</button>
+        </div>
+      </section>
+
+      <!-- RESULTS -->
+      <section id="screen-results" class="screen">
+        <span class="tape" aria-hidden="true"></span>
+        <p class="scene">now showing ✨</p>
+        <h2>your top 3 picks!</h2>
+        <div id="results" class="results"></div>
+        <div class="nav">
+          <button id="restart" class="btn white">↺ start over</button>
+          <button id="more-picks" class="btn pink">show me 3 more</button>
+        </div>
+      </section>
+
+      <!-- MY MOVIES -->
+      <section id="screen-diary" class="screen">
+        <span class="tape" aria-hidden="true"></span>
+        <p class="scene">my movies 🎟️</p>
+        <h2>movies I've seen</h2>
+        <p class="hint">These never get recommended again, and your star ratings help pick better movies for you.</p>
+        <form id="diary-form" class="type-row" autocomplete="off">
+          <input id="diary-input" type="text" placeholder="add a movie you've seen" aria-label="Movie title">
+          <button type="submit" class="btn pink">add</button>
+        </form>
+        <div id="diary-feedback" class="feedback" aria-live="polite"></div>
+        <div id="diary-list" class="diary-list"></div>
+        <div class="nav">
+          <button id="close-diary" class="btn white">← back</button>
+          <span></span>
+        </div>
+      </section>
+    </div>
+
+    <footer>
+      <p class="footer-logo">popcorn pick 🍿</p>
+      <p>made with love by Farah &nbsp;·&nbsp; streaming lineups change, so always check before you press play</p>
+    </footer>
+  </main>
+
+  <!-- movies.js has the data, script.js has the logic. Order matters! -->
+  <script src="movies.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
