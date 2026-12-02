@@ -748,7 +748,27 @@ textarea:focus { background: #fff; box-shadow: 0 0 0 5px var(--pink); }
 .diary-title { flex: 1; font-weight: 600; min-width: 0; }
 .empty { text-align: center; color: var(--soft); padding: 1rem; font-family: var(--font-hand); font-size: 1.35rem; }
 
+/* Movie poster, clipped onto the ticket like a polaroid */
+.poster {
+  float: right;
+  width: 92px;
+  margin: 0 0 0.6rem 0.9rem;
+  border: 3px solid var(--ink);
+  border-radius: 10px;
+  transform: rotate(3deg);
+  box-shadow: 3px 3px 0 var(--ink);
+  background: #fff;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+}
+.rate-row, .where { clear: right; }
+@media (max-width: 560px) {
+  .poster { width: 70px; }
+}
+
 /* ---------- Footer ---------- */
+footer a { color: var(--ink); }
+.credits { font-size: 0.8rem; max-width: 34rem; margin: 0.4rem auto 0; opacity: 0.85; }
 footer {
   text-align: center;
   color: var(--soft);
